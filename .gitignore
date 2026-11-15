@@ -1,0 +1,16 @@
+# virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+
+# notebooks
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# raw lyrics — copyrighted, not redistributable
+data/raw/
