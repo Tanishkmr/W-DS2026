@@ -14,3 +14,5 @@ __pycache__/
 
 # raw lyrics — copyrighted, not redistributable
 data/raw/
+
+__pycache__/
