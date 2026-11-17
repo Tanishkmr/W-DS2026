@@ -19,6 +19,7 @@ import pandas as pd
 
 sys.path.insert(0, "src")          # so Python can find our own code in src/
 from visualization import charts
+from analysis import stat_tests
 
 DATA = Path("data/processed")
 songs = pd.read_csv(DATA / "songs_clean.csv")
@@ -63,4 +64,26 @@ fig
 # %%
 fig = charts.annotations_by_artist(songs, LABEL)
 charts.save(fig, "annotations_by_artist", "catalogue")
+fig
+
+
+# %% [markdown]
+# ## Is it a bell curve? (normality check)
+# Many statistical tests (t-test, ANOVA) assume normal - bell-shaped - data.
+# The Shapiro-Wilk test checks that assumption; the histogram shows it.
+# Annotation counts have a long tail to the right (a few very heavily
+# annotated songs), so the mean sits above the median and the data is not
+# normal. That is why the project uses medians and non-parametric tests
+# (Kruskal-Wallis, Kolmogorov-Smirnov, Wilcoxon), which compare ranks or whole
+# distributions instead of means.
+
+# %%
+check = stat_tests.normality_check(songs.annotation_count)
+for name, value in check.items():
+    shown = f"{value:.2e}" if name == "shapiro_p" else (
+        f"{value:.2f}" if isinstance(value, float) else value)
+    print(f"{name:18s} {shown}")
+
+fig = charts.annotation_histogram(songs, LABEL, check)
+charts.save(fig, "normality", "catalogue")
 fig
