@@ -1,41 +1,17 @@
-"""
-Shared chart style and the dataset-description charts.
-
-Every chart function takes a table of songs and a short label for the subset
-("cleaned catalogue", "study sample", ...), so the same figures can be drawn
-for the full catalogue now and again for the songs chosen for the analysis.
-
-Design rules followed (Web & Data Science slides, "Data visualization"):
-- show the data, not only summaries: every song is a dot (Anscombe / Datasaurus)
-- one consistent style across all figures ("create your brand")
-- no pies, no word clouds, no rainbow colour maps
-- sequential colour (one hue, light -> dark) for amounts, as in the heatmap
-- colour-blind safe: identity is never carried by colour alone
-- light gridlines and axes, so the data stands out
-"""
-
 import textwrap
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-
-# ---------------------------------------------------------------- palette ---
-# Teal palette chosen for the project. Checked for contrast against the
-# background; as a set of *group* colours its darker shades are too similar,
-# so it is used here for one-series charts and the light-to-dark heatmap.
-INK = "#05161A"          # titles                       (18:1 on background)
-INK_2 = "#294D61"        # axis labels, notes            (8.8:1)
-MARK = "#0F969C"         # data points and bars          (3.5:1)
-MARK_DARK = "#072E33"    # summary lines (medians, boxes) (14:1)
-GRID = "#e1e0d9"         # neutral, so gridlines stay in the background
+INK = "#05161A"          
+INK_2 = "#294D61"        
+MARK = "#0F969C"         
+MARK_DARK = "#072E33"    
+GRID = "#e1e0d9"         
 AXIS = "#c3c2b7"
 SURFACE = "#fcfcfb"
 FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
-
-# light -> dark, single hue (two tints of MARK, then the palette's own steps);
-# zero is the background colour so an empty cell reads as empty
 SEQUENTIAL = [[0.0, SURFACE], [0.001, "#9fd5d7"], [0.2, "#57b6ba"],
               [0.45, MARK], [0.7, "#0C7075"], [0.88, MARK_DARK], [1.0, INK]]
 
@@ -70,11 +46,6 @@ def house_style(fig, title, subtitle, height=520, width=900):
 
 
 def save(fig, name, folder):
-    """Write an interactive .html and a .png for the report (needs kaleido).
-
-    folder: which stage the figure belongs to, e.g. "catalogue" or "sample";
-    the files go to figures/<folder>/<name>.html and .png
-    """
     out = FIG_DIR / folder
     out.mkdir(parents=True, exist_ok=True)
     fig.write_html(out / f"{name}.html", include_plotlyjs="cdn")
@@ -86,24 +57,12 @@ def save(fig, name, folder):
 
 
 def _log_label(fig, axis_value):
-    """Plotly places labels on a log axis in log10 units."""
     return np.log10(axis_value)
 
-
-# ----------------------------------------------------------------- charts ---
 def annotations_by_year(songs, label, min_songs_for_median=20):
-    """Every song as a dot by release year, with the yearly median as a line.
-
-    The median is only drawn for years with enough songs; a median of a
-    handful of songs jumps around and means little.
-    """
-    rng = np.random.default_rng(42)                     # same jitter every run
+    rng = np.random.default_rng(42)                     
     jitter = rng.uniform(-0.3, 0.3, len(songs))
     q1, q3 = songs.annotation_count.quantile([0.25, 0.75])
-
-    # Median per year, with a gap (NaN) for years with too few songs. Plotly does
-    # not join points across a gap, so the line never bridges years that were
-    # not measured (the slides: "avoid interpolation").
     all_years = range(songs.year.min(), songs.year.max() + 1)
     per_year = (songs.groupby("year").annotation_count.agg(["median", "size"])
                      .reindex(all_years))
@@ -172,11 +131,6 @@ def releases_heatmap(songs, label):
 
 
 def annotations_by_artist(songs, label, test=None):
-    """Distribution of annotations per song for each artist (box + every song).
-
-    test: optional result of analysis.stat_tests.kruskal_by_group(...) for the
-    same songs; if given, the title and subtitle report it.
-    """
     medians = songs.groupby("artist").annotation_count.median().sort_values()
     fig = go.Figure()
     for artist in medians.index:
@@ -234,13 +188,6 @@ def cleaning_funnel(log):
 
 
 def annotation_histogram(songs, label, check, bin_width=2):
-    """Histogram of annotations per song, against the bell curve it would be
-    if it were normal, with the median and mean marked.
-
-    check: the result of analysis.stat_tests.normality_check(...) for the same
-    songs; this function only draws it.
-    The x-axis is linear on purpose: a log scale would hide the long right tail.
-    """
     x = songs.annotation_count
     p = check["shapiro_p"]
     p_text = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
@@ -251,8 +198,6 @@ def annotation_histogram(songs, label, check, bin_width=2):
         hovertemplate="%{x} annotations<br>%{y} songs<extra></extra>",
     ))
 
-    # the bell curve a normal distribution with the same mean and spread would
-    # give (normal density formula), scaled to "songs per bar" to sit on the bars
     grid = np.linspace(0, x.max(), 400)
     mean, std = check["mean"], check["std"]
     density = np.exp(-((grid - mean) ** 2) / (2 * std ** 2)) / (std * np.sqrt(2 * np.pi))
@@ -261,7 +206,6 @@ def annotation_histogram(songs, label, check, bin_width=2):
         x=grid, y=bell, mode="lines", line=dict(color=INK_2, width=2, dash="dash"),
         hoverinfo="skip",
     ))
-    # label in the empty area to the right, with an arrow to the curve's tail
     at = mean + 1.8 * std
     fig.add_annotation(x=at, y=float(np.interp(at, grid, bell)),
                        ax=60, ay=-70, showarrow=True, arrowhead=0,
@@ -288,23 +232,15 @@ def annotation_histogram(songs, label, check, bin_width=2):
     fig.update_xaxes(title=f"Annotations per song (bars of {bin_width})",
                      range=[0, x.max() + bin_width])
     fig.update_yaxes(title="Songs", rangemode="tozero")
-    fig.update_layout(margin=dict(t=fig.layout.margin.t + 30))   # room for the labels above the plot
+    fig.update_layout(margin=dict(t=fig.layout.margin.t + 30)) 
     return fig
 
 
-SAMPLE_COLOR = MARK          # the random sample
-REST_COLOR = "#294D61"       # the songs not chosen (passes the colour-blind check against MARK)
+SAMPLE_COLOR = MARK          
+REST_COLOR = "#294D61"       
 
 
 def ks_ecdf(a, b, label_a, label_b, result):
-    """Cumulative distributions of two groups, with the Kolmogorov-Smirnov gap.
-
-    For every number of annotations x (left to right), each curve gives the
-    share of that group's songs with x annotations or fewer. Similar groups
-    give curves on top of each other; D is the largest vertical gap.
-
-    result: analysis.stat_tests.ks_compare(a, b); this function only draws it.
-    """
     fig = go.Figure()
     for values, name, color in [(b, label_b, REST_COLOR), (a, label_a, SAMPLE_COLOR)]:
         x = np.sort(pd.Series(values).dropna().to_numpy())
@@ -350,13 +286,6 @@ def ks_ecdf(a, b, label_a, label_b, result):
 
 
 def simulation_medians(medians, p_values, pool_median, our_median, alpha=0.05):
-    """Where does our sample sit among many possible samples?
-
-    medians, p_values: one value per repeated draw (select_songs.design_check).
-    Bars: how often each sample median came up. If the method is unbiased the
-    bars centre on the pool median, and about alpha of the draws fail the
-    Kolmogorov-Smirnov test by chance.
-    """
     medians = pd.Series(medians)
     share_failing = float(np.mean(np.asarray(p_values) < alpha))
     counts = medians.value_counts().sort_index()
@@ -387,11 +316,6 @@ def simulation_medians(medians, p_values, pool_median, our_median, alpha=0.05):
 
 
 def power_curve(lines_needed, planned=None):
-    """How many annotated fragments are needed to detect a difference of a given size.
-
-    lines_needed: a function effect size -> lines (select_songs.lines_needed).
-    Effect size d (Cohen): 0.2 small, 0.5 medium, 0.8 large.
-    """
     sizes = np.round(np.arange(0.1, 0.81, 0.01), 2)
     needed = [lines_needed(d) for d in sizes]
     fig = go.Figure(go.Scatter(
@@ -429,8 +353,6 @@ def power_curve(lines_needed, planned=None):
 
 
 def two_groups(a, b, label_a, label_b, result):
-    """Annotations per song for two separate groups (box + every song), with
-    the Mann-Whitney result. result: analysis.stat_tests.mann_whitney(a, b)."""
     fig = go.Figure()
     for values, name in [(b, label_b), (a, label_a)]:
         values = pd.Series(values).dropna()
@@ -459,10 +381,6 @@ def two_groups(a, b, label_a, label_b, result):
 
 
 def mean_rank_dots(table, label):
-    """Average rank per group with ~95% intervals and the 'no difference' line.
-
-    table: analysis.stat_tests.mean_ranks_by_group(...); this function only draws it.
-    """
     overall = table.attrs["overall_mean_rank"]
     names = [f"{g} ({n})" for g, n in zip(table.index, table.songs)]
     fig = go.Figure(go.Scatter(
@@ -498,5 +416,9 @@ def mean_rank_dots(table, label):
                      showgrid=True, gridcolor=GRID)
     fig.update_yaxes(showgrid=False, ticksuffix="  ")
     fig.update_layout(margin=dict(l=190))
-    fig.update_layout(margin=dict(t=fig.layout.margin.t + 30))   # room for the line's label
+    fig.update_layout(margin=dict(t=fig.layout.margin.t + 30)) 
     return fig
+
+
+    #ROUGE, BLUE 
+

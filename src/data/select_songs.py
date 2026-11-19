@@ -1,62 +1,18 @@
-"""
-Step 3 - Choose the songs for the study (stratified random sample).
-
-Population: cleaned songs with at least MIN_ANNOTATIONS community annotations.
-Sample:     SONGS_PER_ARTIST songs per artist, drawn at random with a fixed
-            seed, so the same songs are chosen every time the script runs.
-
-Why these choices (see the EDA slides: population and sample, Kruskal-Wallis,
-effect size, power, independence of observations):
-- equal songs per artist: a Kruskal-Wallis test shows artists differ in how
-  many annotations their songs get (significant, but a small effect), so the
-  sample is balanced by artist so that no artist dominates the results
-- up to RECENT_PER_ARTIST songs per artist come from RECENT_FROM onwards:
-  a purely random draw would contain almost no recent songs, which would make
-  it impossible to check whether LLMs do worse on songs released after their
-  training data
-- 210 songs x 1-2 annotated lines each gives well over ~200 lines, which a power
-  calculation shows is enough to detect even a small difference between two
-  LLMs; spreading lines over many songs keeps them closer to independent
-
-After drawing, the sample is compared with the songs that were NOT chosen
-(Kolmogorov-Smirnov test on annotation counts) to check it is representative,
-and the whole draw is repeated 1000 times with other seeds to check that the
-sampling method itself is unbiased. The seed is fixed in advance: re-drawing
-until the numbers look nicer would be cherry-picking.
-
-Hand-picked songs: songs listed in data/hand_picked_songs.csv are added AFTER
-the random draw, so they never change which songs the random draw picks. They
-are marked source = "hand-picked" (random songs: source = "random") so the
-main results and all checks can use the random songs only, and hand-picked
-songs can be reported separately (they are likely to be famous and well known
-to LLMs, so mixing them in would make the LLMs look better than they are).
-
-Run from the project root:
-    python src/data/select_songs.py
-
-Input:  data/processed/songs_clean.csv
-        data/hand_picked_songs.csv          (optional: artist,title,reason)
-Output: data/processed/study_songs.csv    (the chosen songs, with a source column)
-        data/processed/sample_checks.csv  (test results, for the report)
-"""
-
 from pathlib import Path
-
 import numpy as np
 import pandas as pd
 from scipy import stats
 
 DATA = Path("data/processed")
 HAND_PICKED_PATH = Path("data/hand_picked_songs.csv")
-MIN_ANNOTATIONS = 5             # enough candidates per song; lower would let in songs with almost nothing to evaluate
+MIN_ANNOTATIONS = 5            
 SONGS_PER_ARTIST = 30
 RECENT_FROM = 2025
 RECENT_PER_ARTIST = 4
-SEED = 1712                     # fixed in advance (presentation date, 17/12); never changed after seeing results
+SEED = 1712                 
 
-# For the power calculation: two-sided test at alpha = 0.05 with 80% power
 ALPHA, POWER = 0.05, 0.80
-WILCOXON_EFFICIENCY = 0.955     # Wilcoxon needs ~5% more pairs than a t-test
+WILCOXON_EFFICIENCY = 0.955     
 
 
 def kruskal_by_artist(pool):

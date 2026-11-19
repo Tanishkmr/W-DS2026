@@ -1,21 +1,3 @@
-"""
-Step 2 - Clean the song catalogue.
-
-Takes the raw Genius catalogue and removes everything that is not a usable,
-officially released song with community annotations. Each rule is applied in
-order and the number of songs it removes is recorded, so the report can show
-exactly what was dropped and why.
-
-Run from the project root:
-    python src/clean_songs.py
-
-Input:  data/raw/songs.csv
-Output: data/processed/songs_clean.csv   (one row per kept song)
-        data/processed/cleaning_log.csv  (how many songs each rule removed)
-
-The output contains only metadata (titles, dates, counts, links), no lyrics,
-so it can be committed to the public repository.
-"""
 import re
 from pathlib import Path
 
@@ -137,6 +119,8 @@ def clean(df):
 def main():
     raw = pd.read_csv(RAW_PATH)
     songs, log_df = clean(raw)
+   
+    songs = songs.drop(columns="release_date")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     songs.to_csv(OUT_DIR / "songs_clean.csv", index=False)
