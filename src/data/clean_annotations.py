@@ -11,12 +11,37 @@ def find_duplicates(df):
           df.duplicated(subset=["song_id","fragment"]).sum())
     return dupes
 
+
+LINK = r"https?://\S+|www\.\S+"
+
+def remove_links(df):
+    df = df.copy()
+    has_link = df.body.str.contains(LINK)
+    df["body"] = (df.body.str.replace(LINK, "", regex=True)
+                         .str.replace(r"\s+", " ", regex=True)
+                         .str.strip())
+    df["word_count"] = df.body.str.split().str.len()
+    return df[df.word_count > 0]
+
+def remove_duplicates(df):
+    """Keep only one copy of each text in each song."""
+    df = df.copy()
+    df["reviewed"] = df.state.isin(["accepted", "verified"])
+    before = len(df)
+    df = (df.sort_values(["verified", "reviewed", "votes_total"], ascending=False)
+        .drop_duplicates(subset=["song_id", "fragment"]))
+    print("duplicates removed:", before - len(df))
+    return df
+
 def main():
     df = pd.read_csv(RAW_PATH)
     df = df[df.word_count >0]
+    df = remove_links(df)
     dupes = find_duplicates(df)
-    dupes.to_csv("data/processed/duplicate_annotations.csv", index=False)
-
+    dupes.to_csv("data/raw/duplicates_to_check.csv", index=False)
+    df = remove_duplicates(df)
+    df.to_csv("data/raw/annotations_clean.csv", index=False)       
+    print("annotations left:", len(df))
 
 if __name__ == "__main__":
     main()
