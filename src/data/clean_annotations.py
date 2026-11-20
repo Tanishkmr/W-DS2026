@@ -1,6 +1,8 @@
 import pandas as pd
 
 RAW_PATH = "data/raw/annotations.csv"
+MIN_FRAGMENT_WORDS = 4
+MIN_VOTES = 0
 
 def find_duplicates(df):
     """Rows whose text appears more than once in the same song."""
@@ -33,13 +35,37 @@ def remove_duplicates(df):
     print("duplicates removed:", before - len(df))
     return df
 
+def remove_section_headers(df):
+    """Drop annotations whose fragment is only a label like [Chorus] or [Verse 2: Drake]."""
+    fragment = df.fragment.str.strip()
+    is_header = fragment.str.startswith("[") & fragment.str.endswith("]")
+    print("section headers removed:", is_header.sum())
+    return df[~is_header]
+
+def remove_short_fragments(df):
+    """Drop lyrics shorter than 4 words: ad-libs, producer tags, names."""
+    fragment_words = df.fragment.str.split().str.len()
+    too_short = fragment_words < MIN_FRAGMENT_WORDS
+    print("short fragments removed:", too_short.sum())
+    return df[~too_short]
+
+def remove_low_votes(df):
+    """Drop annotations with no votes, which are likely to be low-quality."""
+    too_few = df.votes_total < MIN_VOTES
+    print("annotations with too few votes removed:", too_few.sum())
+    return df[~too_few]
+
 def main():
     df = pd.read_csv(RAW_PATH)
     df = df[df.word_count >0]
     df = remove_links(df)
+    df = remove_section_headers(df)
+    df = remove_short_fragments(df)
+    df = remove_low_votes(df)
     dupes = find_duplicates(df)
     dupes.to_csv("data/raw/duplicates_to_check.csv", index=False)
     df = remove_duplicates(df)
+    df = df.drop(columns=["is_description", "classification", "community"]) 
     df.to_csv("data/raw/annotations_clean.csv", index=False)       
     print("annotations left:", len(df))
 

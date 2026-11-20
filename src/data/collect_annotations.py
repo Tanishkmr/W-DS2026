@@ -12,7 +12,6 @@ CACHE_DIR = Path("data/raw/annotations")
 OUT_PATH = Path("data/raw/annotations.csv")
 PER_PAGE = 50                     
 
-
 def get_client():
     load_dotenv()
     token = os.getenv("GENIUS_ACCESS_TOKEN")
