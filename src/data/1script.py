@@ -1,14 +1,14 @@
 import textwrap
-
 import pandas as pd
 
 CLEAN_PATH = "data/raw/annotations_clean.csv"
-MAX_WORDS = 20      
+MAX_WORDS = 9       
 WIDTH = 90              
+
 
 def show(row, number):
     """Print one annotation as a small block."""
-    lyric = " / ".join(line.strip() for line in row.fragment.splitlines())   
+    lyric = " / ".join(line.strip() for line in row.fragment.splitlines())   # one line
     print(f"#{number}  {row.artist} - {row.title} ({row.year})")
     print(f"    {row.word_count} words | {row.votes_total} votes | {row.state}")
     print(textwrap.fill(lyric, WIDTH, initial_indent="    Lyric:       ",

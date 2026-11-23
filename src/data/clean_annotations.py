@@ -3,6 +3,8 @@ import pandas as pd
 RAW_PATH = "data/raw/annotations.csv"
 MIN_FRAGMENT_WORDS = 4
 MIN_VOTES = 0
+SUGGESTION = "PROPOSED SUGGESTION"
+MIN_EXPLANATION_WORDS = 8
 
 def find_duplicates(df):
     """Rows whose text appears more than once in the same song."""
@@ -55,6 +57,22 @@ def remove_low_votes(df):
     print("annotations with too few votes removed:", too_few.sum())
     return df[~too_few]
 
+def remove_suggestions(df):
+    """Cut user suggestions out of the text; drop annotations that were only a suggestion."""
+    df = df.copy()
+    has_suggestion = df.body.str.contains(SUGGESTION)
+    df["body"] = df.body.str.split(SUGGESTION).str[0].str.strip()
+    df["word_count"] = df.body.str.split().str.len()
+    print("annotations with a suggestion:", has_suggestion.sum())
+    print("only a suggestion (removed):", (df.word_count == 0).sum())
+    return df[df.word_count > 0]
+
+def remove_short_explanations(df):
+    """Drop explanations under 8 words: reactions, repeated lyrics, guesses."""
+    too_short = df.word_count < MIN_EXPLANATION_WORDS
+    print("short explanations removed:", too_short.sum())
+    return df[~too_short]
+
 def main():
     df = pd.read_csv(RAW_PATH)
     df = df[df.word_count >0]
@@ -62,6 +80,8 @@ def main():
     df = remove_section_headers(df)
     df = remove_short_fragments(df)
     df = remove_low_votes(df)
+    df = remove_suggestions(df)
+    df = remove_short_explanations(df)
     dupes = find_duplicates(df)
     dupes.to_csv("data/raw/duplicates_to_check.csv", index=False)
     df = remove_duplicates(df)
