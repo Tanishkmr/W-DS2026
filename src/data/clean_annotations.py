@@ -85,7 +85,7 @@ def main():
     dupes = find_duplicates(df)
     dupes.to_csv("data/raw/duplicates_to_check.csv", index=False)
     df = remove_duplicates(df)
-    df = df.drop(columns=["is_description", "classification", "community"]) 
+    df = df.drop(columns=["is_description", "classification", "community","referent_id"]) 
     df.to_csv("data/raw/annotations_clean.csv", index=False)       
     print("annotations left:", len(df))
 
