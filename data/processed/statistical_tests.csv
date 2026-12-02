@@ -1,0 +1,23 @@
+metric,test,comparison,p_value,effect_size,p_holm,significant
+Judge meaning,Kruskal-Wallis,all 3 models,0.005938367766822807,,0.0950138842691649,False
+Judge meaning,Mann-Whitney,gemini vs qwen,0.004481852691631391,0.5772448979591837,0.07856969951137069,False
+Judge meaning,Mann-Whitney,gemini vs gptoss,0.007008861849313989,0.5733106575963719,0.10513292773970984,False
+Judge meaning,Mann-Whitney,qwen vs gptoss,0.7998717703984117,0.49308390022675735,1.0,False
+Judge key points,Kruskal-Wallis,all 3 models,0.000372369512663149,,0.008192129278589278,True
+Judge key points,Mann-Whitney,gemini vs qwen,0.0006805331950192489,0.5900453514739229,0.013610663900384977,True
+Judge key points,Mann-Whitney,gemini vs gptoss,0.0006315427680132075,0.5903287981859411,0.013262398128277357,True
+Judge key points,Mann-Whitney,qwen vs gptoss,0.9112772732828227,0.5028684807256236,1.0,False
+Sentence-BERT,Kruskal-Wallis,all 3 models,0.18213409095092403,,1.0,False
+Sentence-BERT,Mann-Whitney,gemini vs qwen,0.06916596130631278,0.5512698412698412,0.622493651756815,False
+Sentence-BERT,Mann-Whitney,gemini vs gptoss,0.34504601104207566,0.5266439909297053,1.0,False
+Sentence-BERT,Mann-Whitney,qwen vs gptoss,0.3401396294193929,0.4730839002267574,1.0,False
+TF-IDF,Kruskal-Wallis,all 3 models,0.004364983306187261,,0.07856969951137069,False
+TF-IDF,Mann-Whitney,gemini vs qwen,0.3010816932853049,0.5291609977324263,1.0,False
+TF-IDF,Mann-Whitney,gemini vs gptoss,0.029101935947081818,0.4384580498866213,0.40742710325914544,False
+TF-IDF,Mann-Whitney,qwen vs gptoss,0.0012240298262652365,0.408843537414966,0.023256566699039492,True
+ROUGE-1,Kruskal-Wallis,all 3 models,0.062066504714901154,,0.6206650471490115,False
+ROUGE-1,Mann-Whitney,gemini vs qwen,0.9375214037980175,0.49777777777777776,1.0,False
+ROUGE-1,Mann-Whitney,gemini vs gptoss,0.03479127710560672,0.440453514739229,0.45228660237288737,False
+ROUGE-1,Mann-Whitney,qwen vs gptoss,0.049197987379613756,0.4445124716553288,0.5420941563461641,False
+Judge made up,Cochran's Q,"gemini 16%, qwen 21%, gptoss 24%",0.04517451302884701,,0.5420941563461641,False
+BM25 top-1,Cochran's Q,"gemini 45%, qwen 40%, gptoss 47%",0.10303080346176419,,0.8242464276941135,False
