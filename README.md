@@ -1,32 +1,29 @@
 # 🎤 Can LLMs explain rap lyrics like Genius does?
 
-*Web & Data Science 2026 · Politecnico di Milano · Project topic 17: Musical storytelling and community opinions*
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C)
+![Gemini](https://img.shields.io/badge/Gemini-flash--lite-4285F4?logo=google&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 
-On [Genius](https://genius.com), fans annotate rap lyrics line by line. They explain the wordplay, the slang, the samples, and the people and events a line refers to. These annotations are some of the best "close reading" of rap anywhere on the internet.
+*Web & Data Science 2026 · Politecnico di Milano · Topic 17*
 
-This project asks a simple question: **how close can large language models get to those community explanations, and does letting an agent search the web bring them closer?**
+We compare how three LLMs (Gemini, Qwen, gpt-oss) explain rap lyrics against the community annotations on [Genius](https://genius.com), then build a LangGraph agent that searches the web for context before explaining a line. The project ends with a listen-along page that shows each line's explanation while the song plays.
 
-## The idea
+The full method and results are in the project report.
 
-The project has two parts.
+## How the agent works
 
-In **Part 1**, three free LLMs (**Gemini**, **Qwen** and **gpt-oss**) are given a lyric fragment and nothing else: no artist, no song title, no context. Their explanations are compared with the Genius annotation for the same line, using word-overlap metrics, meaning-based metrics and a second LLM acting as a blind judge. Statistical tests then show which differences between the models are real.
+```mermaid
+flowchart LR
+    A([Lyric + artist + song]) --> P[plan]
+    P --> S[search the web]
+    S --> C{enough context?}
+    C -- no --> S
+    C -- yes --> W[write explanation]
+    W --> E([Explanation])
+```
 
-In **Part 2**, the best model from Part 1 becomes the brain of a **LangGraph agent**. Before explaining a line, the agent decides what it needs to know, searches the web for interviews, articles, Wikipedia pages and fan discussions, checks whether it has found enough, and only then writes its explanation. Genius itself is always blocked, since it holds the answers. The same evaluation is then repeated, to see whether the context actually helps.
-
-The project ends with a **listen-along page**: you play a song, and each line's explanation appears as it's sung.
-
-## What Part 1 found
-
-The evaluation covers 210 lyric fragments, 30 each from **Kendrick Lamar, J. Cole, Drake, Tyler, the Creator, Pusha T, Nas and Kanye West**.
-
-The three models turned out to be **statistically similar on most metrics**. Word overlap with Genius is low for everyone (models explain lyrics in their own words), but the explanations are clearly about the right thing: used as a search query, a model's explanation finds the correct Genius annotation among all 210 almost half the time, against 0.5% by chance.
-
-The one difference that survives the statistical tests is that **Gemini catches significantly more of the specific points Genius explains** than the other two. That made it the model for Part 2.
-
-The most interesting pattern is shared by all three: **they usually get the general meaning, but miss the specific reference**, like the song being sampled, the rapper being dissed, or the nickname being used. That's exactly the gap the Part 2 agent tries to close.
-
-🚧 *Part 2 results and the listen-along page are in progress.*
+Gemini decides what to search for and when it knows enough. Genius is always blocked, since it holds the reference answers.
 
 ## Project structure
 
@@ -48,7 +45,7 @@ W-DS2026/
 │   │   ├── lexical_scores.py        # ROUGE, BLEU and BM25
 │   │   ├── tfidf_scores.py          # TF-IDF similarity
 │   │   ├── semantic_scores.py       # Word vectors and Sentence-BERT
-│   │   ├── judge.py                 # LLM judge (blind, one judge for all answers)
+│   │   ├── judge.py                 # LLM judge
 │   │   ├── judge_check_*.py         # Manual check of the judge
 │   │   └── compare_models.py        # Statistical tests between the models
 │   ├── agent/                       # Part 2: the LangGraph agent
@@ -66,8 +63,6 @@ W-DS2026/
 
 ## Installation and execution
 
-You need Python 3.14 and free API keys for Genius, Gemini, Groq, NVIDIA and Tavily. Nothing runs locally: all models are called through their free API tiers.
-
 ```bash
 git clone https://github.com/Tanishkmr/W-DS2026.git
 cd W-DS2026
@@ -76,7 +71,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Put your keys in a `.env` file in the project folder:
+Add your API keys to a `.env` file in the project folder:
 
 ```
 GENIUS_ACCESS_TOKEN=...
@@ -86,8 +81,12 @@ NVIDIA_API_KEY=...
 TAVILY_API_KEY=...
 ```
 
-Then run the pipeline in order: clean the data and build the evaluation set (`src/data/`), generate the answers (`src/models/`), score and test them (`src/evaluation/`), and run the agent (`src/agent/run_agent.py`). Every long-running script saves as it goes and can be resumed if it stops. Random seeds are fixed (1712, 2411, 6767) and were never changed after seeing results.
+Then run the scripts in order: `src/data/` → `src/models/` → `src/evaluation/` → `src/agent/run_agent.py`.
 
-## A few honest caveats
+## Notes
 
-Genius is a community reference, not ground truth: a correct explanation that Genius didn't write still gets penalised. The LLM judge is useful but imperfect; a manual check showed it often labels misinterpretations as "made up", so those rates should be read as an upper bound. And 210 lines from seven artists is a
+Lyrics and annotations are copyrighted, so they're not included here; the scripts download them with your own Genius token. This project was developed with the help of an AI assistant (Claude), as documented in the AI-use journal.
+
+---
+
+*Made by Tanish Kumar ([@Tanishkmr](https://github.com/Tanishkmr))*
