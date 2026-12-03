@@ -1,11 +1,19 @@
+<div align="center">
+
 # 🎤 Can LLMs explain rap lyrics like Genius does?
+
+**Evaluating LLMs and a web-search agent on rap lyric explanations**
+
+![Politecnico di Milano](https://img.shields.io/badge/Politecnico_di_Milano-Web_%26_Data_Science_2026-005A9C)
+![Topic 17](https://img.shields.io/badge/Topic_17-Musical_storytelling_%26_community_opinions-6B4FBB)
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C)
 ![Gemini](https://img.shields.io/badge/Gemini-flash--lite-4285F4?logo=google&logoColor=white)
+![Tavily](https://img.shields.io/badge/Tavily-web_search-0F766E)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 
-*Web & Data Science 2026 · Politecnico di Milano · Topic 17*
+</div>
 
 We compare how three LLMs (Gemini, Qwen, gpt-oss) explain rap lyrics against the community annotations on [Genius](https://genius.com), then build a LangGraph agent that searches the web for context before explaining a line. The project ends with a listen-along page that shows each line's explanation while the song plays.
 
@@ -15,50 +23,62 @@ The full method and results are in the project report.
 
 ```mermaid
 flowchart LR
-    A([Lyric + artist + song]) --> P[plan]
-    P --> S[search the web]
-    S --> C{enough context?}
-    C -- no --> S
-    C -- yes --> W[write explanation]
-    W --> E([Explanation])
+    IN(["🎤 Lyric · artist · song"]):::io
+    PLAN["🧠 Plan<br/>what do I need to know?"]:::llm
+    SEARCH["🔎 Search the web<br/>interviews · press · Wikipedia · Reddit"]:::tool
+    CHECK{"🤔 Enough<br/>context?"}:::decision
+    WRITE["✍️ Write<br/>same instructions as Part 1"]:::llm
+    OUT(["💬 Explanation"]):::io
+    GENIUS[("🚫 genius.com<br/>always blocked")]:::blocked
+
+    IN --> PLAN --> SEARCH --> CHECK
+    CHECK -->|"no: search again (max 3 rounds)"| SEARCH
+    CHECK -->|yes| WRITE --> OUT
+    SEARCH -.-x|never| GENIUS
+
+    classDef io fill:#1f2937,stroke:#9ca3af,color:#f9fafb
+    classDef llm fill:#4285F4,stroke:#1a56c4,color:#ffffff
+    classDef tool fill:#0F766E,stroke:#115e59,color:#ffffff
+    classDef decision fill:#f59e0b,stroke:#b45309,color:#111111
+    classDef blocked fill:#ef4444,stroke:#991b1b,color:#ffffff
 ```
 
-Gemini decides what to search for and when it knows enough. Genius is always blocked, since it holds the reference answers.
+Gemini decides what to search for and when it knows enough; the code enforces the rules.
 
 ## Project structure
 
 ```
 W-DS2026/
-├── README.md                        # This file
-├── requirements.txt                 # Python libraries
-├── .env                             # API keys (not in the repo)
+├── README.md                       
+├── requirements.txt                
+├── .env                            
 ├── src/
-│   ├── data/                        # Collecting and cleaning the Genius data
-│   │   ├── clean_songs.py           # Cleans the song list
-│   │   ├── clean_annotations.py     # Removes junk, low-voted and duplicate annotations
-│   │   └── make_eval_set.py         # Samples the 210 evaluation lyrics
-│   ├── models/                      # Part 1: the LLMs explain the lyrics
-│   │   ├── generate_gemini.py       # Gemini answers
-│   │   ├── generate_qwen.py         # Qwen answers
-│   │   └── generate_gptoss.py       # gpt-oss answers
-│   ├── evaluation/                  # Scoring the explanations
-│   │   ├── lexical_scores.py        # ROUGE, BLEU and BM25
-│   │   ├── tfidf_scores.py          # TF-IDF similarity
-│   │   ├── semantic_scores.py       # Word vectors and Sentence-BERT
-│   │   ├── judge.py                 # LLM judge
-│   │   ├── judge_check_*.py         # Manual check of the judge
-│   │   └── compare_models.py        # Statistical tests between the models
-│   ├── agent/                       # Part 2: the LangGraph agent
-│   │   ├── agent.py                 # The graph: plan, search, check, write
-│   │   ├── run_agent.py             # Runs the agent on the 210 lyrics
-│   │   └── dev_test.py              # Tests on lyrics outside the evaluation set
-│   ├── analysis/                    # Answer lengths and other checks
-│   └── visualization/               # One script per chart
-├── notebooks/                       # Data exploration
-├── figures/                         # Interactive charts (HTML)
+│   ├── data/                        
+│   │   ├── clean_songs.py          
+│   │   ├── clean_annotations.py     
+│   │   └── make_eval_set.py         
+│   ├── models/                      
+│   │   ├── generate_gemini.py      
+│   │   ├── generate_qwen.py         
+│   │   └── generate_gptoss.py      
+│   ├── evaluation/                  
+│   │   ├── lexical_scores.py      
+│   │   ├── tfidf_scores.py         
+│   │   ├── semantic_scores.py       
+│   │   ├── judge.py                 
+│   │   ├── judge_check_*.py      
+│   │   └── compare_models.py        
+│   ├── agent/                      
+│   │   ├── agent.py                 
+│   │   ├── run_agent.py             
+│   │   └── dev_test.py             
+│   ├── analysis/                    
+│   └── visualization/               
+├── notebooks/                       
+├── figures/                         
 └── data/
-    ├── raw/                         # Lyrics, annotations, answers (not in the repo)
-    └── processed/                   # Scores and test results
+    ├── raw/                         
+    └── processed/                  
 ```
 
 ## Installation and execution
@@ -89,4 +109,8 @@ Lyrics and annotations are copyrighted, so they're not included here; the script
 
 ---
 
-*Made by Tanish Kumar ([@Tanishkmr](https://github.com/Tanishkmr))*
+<div align="center">
+
+*Made by Tanish Kumar · [@Tanishkmr](https://github.com/Tanishkmr)*
+
+</div>
