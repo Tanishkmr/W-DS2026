@@ -21,26 +21,28 @@ The full method and results are in the project report.
 
 ## How the agent works
 
-```mermaid
-flowchart LR
-    IN(["🎤 Lyric · artist · song"]):::io
-    PLAN["🧠 Plan<br/>what do I need to know?"]:::llm
-    SEARCH["🔎 Search the web<br/>interviews · press · Wikipedia · Reddit"]:::tool
-    CHECK{"🤔 Enough<br/>context?"}:::decision
-    WRITE["✍️ Write<br/>same instructions as Part 1"]:::llm
-    OUT(["💬 Explanation"]):::io
-    GENIUS[("🚫 genius.com<br/>always blocked")]:::blocked
-
-    IN --> PLAN --> SEARCH --> CHECK
-    CHECK -->|"no: search again (max 3 rounds)"| SEARCH
-    CHECK -->|yes| WRITE --> OUT
-    SEARCH -.-x|never| GENIUS
-
-    classDef io fill:#1f2937,stroke:#9ca3af,color:#f9fafb
-    classDef llm fill:#4285F4,stroke:#1a56c4,color:#ffffff
-    classDef tool fill:#0F766E,stroke:#115e59,color:#ffffff
-    classDef decision fill:#f59e0b,stroke:#b45309,color:#111111
-    classDef blocked fill:#ef4444,stroke:#991b1b,color:#ffffff
+```
+  lyric + artist + song
+            │
+            ▼
+     ┌─────────────┐
+     │    plan     │   Gemini decides what it needs to look up
+     └──────┬──────┘
+            ▼
+     ┌─────────────┐
+     │   search    │   web search via Tavily (genius.com always blocked)
+     └──────┬──────┘
+            ▼
+     ┌─────────────┐   not enough
+     │    check    │ ───────────────► back to search (max 3 rounds)
+     └──────┬──────┘
+            │ enough
+            ▼
+     ┌─────────────┐
+     │    write    │   Gemini, with the same instructions as Part 1
+     └──────┬──────┘
+            ▼
+       explanation
 ```
 
 Gemini decides what to search for and when it knows enough; the code enforces the rules.
