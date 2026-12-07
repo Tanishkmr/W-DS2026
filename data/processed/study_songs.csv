@@ -1,0 +1,233 @@
+song_id,title,artist,year,month,annotation_count,pyongs,lyrics_state,url,recent,source
+18064,All This Love,Drake,2006,2.0,6,5.0,complete,https://genius.com/Drake-all-this-love-lyrics,False,random
+18061,Think Good Thoughts,Drake,2007,9.0,8,6.0,complete,https://genius.com/Drake-think-good-thoughts-lyrics,False,random
+5380,Friends With Money,Drake,2008,7.0,6,,complete,https://genius.com/Drake-friends-with-money-lyrics,False,random
+1498,Juice,Drake,2009,12.0,8,5.0,complete,https://genius.com/Drake-juice-lyrics,False,random
+2829,Lust for Life,Drake,2009,2.0,10,22.0,complete,https://genius.com/Drake-lust-for-life-lyrics,False,random
+3571,Sooner Than Later,Drake,2009,2.0,8,22.0,complete,https://genius.com/Drake-sooner-than-later-lyrics,False,random
+1526,Uptown,Drake,2009,2.0,30,32.0,complete,https://genius.com/Drake-uptown-lyrics,False,random
+55601,Shot for Me,Drake,2011,11.0,17,137.0,complete,https://genius.com/Drake-shot-for-me-lyrics,False,random
+68760,A Little Favour (GQ Freestyle),Drake,2012,4.0,6,2.0,complete,https://genius.com/Drake-a-little-favour-gq-freestyle-lyrics,False,random
+176772,The Motion,Drake,2013,6.0,9,164.0,complete,https://genius.com/Drake-the-motion-lyrics,False,random
+214307,Wu-Tang Forever,Drake,2013,9.0,9,218.0,complete,https://genius.com/Drake-wu-tang-forever-lyrics,False,random
+240199,Heat of the Moment,Drake,2014,10.0,15,320.0,complete,https://genius.com/Drake-heat-of-the-moment-lyrics,False,random
+2311376,30 for 30 Freestyle,Drake,2015,9.0,31,70.0,complete,https://genius.com/Drake-30-for-30-freestyle-lyrics,False,random
+1865293,Can I,Drake,2015,10.0,9,288.0,complete,https://genius.com/Drake-can-i-lyrics,False,random
+703755,You & The 6,Drake,2015,2.0,29,179.0,complete,https://genius.com/Drake-you-and-the-6-lyrics,False,random
+2463393,9,Drake,2016,4.0,28,79.0,complete,https://genius.com/Drake-9-lyrics,False,random
+2890555,Sneakin’,Drake,2016,10.0,22,130.0,complete,https://genius.com/Drake-sneakin-lyrics,False,random
+2463399,With You,Drake,2016,4.0,11,44.0,complete,https://genius.com/Drake-with-you-lyrics,False,random
+3028711,Lose You,Drake,2017,3.0,38,17.0,complete,https://genius.com/Drake-lose-you-lyrics,False,random
+3028687,Portland,Drake,2017,3.0,34,92.0,complete,https://genius.com/Drake-portland-lyrics,False,random
+3807765,That’s How You Feel,Drake,2018,6.0,9,26.0,complete,https://genius.com/Drake-thats-how-you-feel-lyrics,False,random
+4629364,Money in the Grave,Drake,2019,6.0,26,74.0,complete,https://genius.com/Drake-money-in-the-grave-lyrics,False,random
+8524062,Hours In Silence,Drake,2022,11.0,41,10.0,complete,https://genius.com/Drake-and-21-savage-hours-in-silence-lyrics,False,random
+9592352,Calling For You,Drake,2023,10.0,25,7.0,complete,https://genius.com/Drake-calling-for-you-lyrics,False,random
+10356382,"Buried Alive Interlude, Pt. 2",Drake,2024,5.0,15,1.0,complete,https://genius.com/Drake-buried-alive-interlude-pt-2-lyrics,False,random
+10800045,Circadian Rhythm,Drake,2024,8.0,12,9.0,complete,https://genius.com/Drake-circadian-rhythm-lyrics,False,random
+13560176,Little Birdie,Drake,2026,5.0,14,1.0,complete,https://genius.com/Drake-little-birdie-lyrics,True,random
+10820605,Plot Twist,Drake,2026,5.0,26,5.0,complete,https://genius.com/Drake-plot-twist-lyrics,True,random
+13560167,Rusty Intro,Drake,2026,5.0,5,,complete,https://genius.com/Drake-rusty-intro-lyrics,True,random
+13560183,Shabang,Drake,2026,5.0,20,7.0,complete,https://genius.com/Drake-shabang-lyrics,True,random
+5527,Dollar and A Dream,J. Cole,2007,5.0,21,6.0,complete,https://genius.com/J-cole-dollar-and-a-dream-lyrics,False,random
+4618,School Daze,J. Cole,2007,5.0,21,7.0,complete,https://genius.com/J-cole-school-daze-lyrics,False,random
+2804,I Get Up,J. Cole,2009,6.0,37,27.0,complete,https://genius.com/J-cole-i-get-up-lyrics,False,random
+1741,Last Call,J. Cole,2009,6.0,29,18.0,complete,https://genius.com/J-cole-last-call-lyrics,False,random
+2160,Royal Flush,J. Cole,2009,6.0,13,7.0,complete,https://genius.com/J-cole-royal-flush-lyrics,False,random
+2101,Enchanted,J. Cole,2010,11.0,16,14.0,complete,https://genius.com/J-cole-enchanted-lyrics,False,random
+1977,Farewell,J. Cole,2010,11.0,22,27.0,complete,https://genius.com/J-cole-farewell-lyrics,False,random
+1199,Higher,J. Cole,2010,6.0,10,23.0,complete,https://genius.com/J-cole-higher-lyrics,False,random
+1932,In the Morning,J. Cole,2010,11.0,18,99.0,complete,https://genius.com/J-cole-in-the-morning-lyrics,False,random
+2332,The Autograph,J. Cole,2010,11.0,31,24.0,complete,https://genius.com/J-cole-the-autograph-lyrics,False,random
+55296,Heavy,J. Cole,2011,9.0,7,6.0,complete,https://genius.com/J-cole-heavy-lyrics,False,random
+50500,How High,J. Cole,2011,7.0,13,10.0,complete,https://genius.com/J-cole-how-high-lyrics,False,random
+51001,Purple Rain,J. Cole,2011,2.0,12,8.0,complete,https://genius.com/J-cole-purple-rain-lyrics,False,random
+50275,Return Of Simba,J. Cole,2011,5.0,42,28.0,complete,https://genius.com/J-cole-return-of-simba-lyrics,False,random
+164381,Born Sinner,J. Cole,2013,6.0,28,115.0,complete,https://genius.com/J-cole-born-sinner-lyrics,False,random
+82643,Chaining Day,J. Cole,2013,6.0,30,42.0,complete,https://genius.com/J-cole-chaining-day-lyrics,False,random
+117566,Crunch Time,J. Cole,2013,2.0,23,15.0,complete,https://genius.com/J-cole-crunch-time-lyrics,False,random
+599410,03' Adolescence,J. Cole,2014,12.0,27,273.0,complete,https://genius.com/J-cole-03-adolescence-lyrics,False,random
+349931,Blowin’ Smoke,J. Cole,2014,1.0,14,26.0,complete,https://genius.com/J-cole-blowin-smoke-lyrics,False,random
+599451,Love Yourz,J. Cole,2014,12.0,28,447.0,complete,https://genius.com/J-cole-love-yourz-lyrics,False,random
+2925378,"She’s Mine, Pt. 2",J. Cole,2016,12.0,10,56.0,complete,https://genius.com/J-cole-shes-mine-pt-2-lyrics,False,random
+5678154,Snow On Tha Bluff,J. Cole,2020,6.0,15,104.0,complete,https://genius.com/J-cole-snow-on-tha-bluff-lyrics,False,random
+6808761,m y . l i f e,J. Cole,2021,5.0,27,208.0,complete,https://genius.com/J-cole-21-savage-and-morray-m-y-l-i-f-e-lyrics,False,random
+6808749,p r i d e . i s . t h e . d e v i l,J. Cole,2021,5.0,12,167.0,complete,https://genius.com/J-cole-and-lil-baby-p-r-i-d-e-i-s-t-h-e-d-e-v-i-l-lyrics,False,random
+6808756,p u n c h i n ’ . t h e . c l o c k,J. Cole,2021,5.0,15,84.0,complete,https://genius.com/J-cole-p-u-n-c-h-i-n-t-h-e-c-l-o-c-k-lyrics,False,random
+11172043,Judgement Day,J. Cole,2024,12.0,13,2.0,complete,https://genius.com/J-cole-judgement-day-lyrics,False,random
+11505950,cLOUDs,J. Cole,2025,2.0,51,9.0,complete,https://genius.com/J-cole-clouds-lyrics,True,random
+13071863,Bombs in the Ville/Hit the Gas,J. Cole,2026,2.0,46,3.0,complete,https://genius.com/J-cole-bombs-in-the-ville-hit-the-gas-lyrics,True,random
+13071875,Bunce Road Blues,J. Cole,2026,2.0,27,4.0,complete,https://genius.com/J-cole-future-and-tems-bunce-road-blues-lyrics,True,random
+12972738,Poor Thang,J. Cole,2026,2.0,15,7.0,complete,https://genius.com/J-cole-poor-thang-lyrics,True,random
+25787,A Million and One Freestyle,Kanye West,2002,12.0,20,4.0,complete,https://genius.com/Kanye-west-a-million-and-one-freestyle-lyrics,False,random
+370,We Don’t Care,Kanye West,2004,2.0,39,74.0,complete,https://genius.com/Kanye-west-we-dont-care-lyrics,False,random
+2926,Niggas Gossip,Kanye West,2005,3.0,25,9.0,complete,https://genius.com/Kanye-west-niggas-gossip-lyrics,False,random
+2029,Roses,Kanye West,2005,8.0,32,69.0,complete,https://genius.com/Kanye-west-roses-lyrics,False,random
+25790,Impossible,Kanye West,2006,5.0,5,8.0,complete,https://genius.com/Kanye-west-impossible-lyrics,False,random
+688,Champion,Kanye West,2007,9.0,23,56.0,complete,https://genius.com/Kanye-west-champion-lyrics,False,random
+2170,Everything I Am,Kanye West,2007,9.0,31,76.0,complete,https://genius.com/Kanye-west-everything-i-am-lyrics,False,random
+1557,I Wonder,Kanye West,2007,9.0,25,155.0,complete,https://genius.com/Kanye-west-i-wonder-lyrics,False,random
+329008,Porno (Interlude),Kanye West,2007,5.0,13,3.0,complete,https://genius.com/Kanye-west-porno-interlude-lyrics,False,random
+3403,Street Lights,Kanye West,2008,11.0,6,135.0,complete,https://genius.com/Kanye-west-street-lights-lyrics,False,random
+1964,Chain Heavy,Kanye West,2010,11.0,39,14.0,complete,https://genius.com/Kanye-west-chain-heavy-lyrics,False,random
+62182,Christmas In Harlem,Kanye West,2010,12.0,13,4.0,complete,https://genius.com/Kanye-west-christmas-in-harlem-lyrics,False,random
+1981,Hell of a Life,Kanye West,2010,11.0,25,88.0,complete,https://genius.com/Kanye-west-hell-of-a-life-lyrics,False,random
+1353,So Appalled,Kanye West,2010,9.0,49,156.0,complete,https://genius.com/Kanye-west-so-appalled-lyrics,False,random
+10814206,Whole Lifetime,Kanye West,2011,,16,,complete,https://genius.com/Kanye-west-whole-lifetime-lyrics,False,random
+167267,I Am A God,Kanye West,2013,6.0,37,134.0,complete,https://genius.com/Kanye-west-i-am-a-god-lyrics,False,random
+9890113,I Can’t Let Go,Kanye West,2014,4.0,7,,complete,https://genius.com/Kanye-west-i-cant-let-go-lyrics,False,random
+2421969,FACTS,Kanye West,2015,12.0,31,5.0,complete,https://genius.com/Kanye-west-facts-lyrics,False,random
+12014122,"Alien (ft. Ant Clemons,Young Thug,Quavo & Kid Cudi)",Kanye West,2018,9.0,6,1.0,complete,https://genius.com/Kanye-west-alien-ft-ant-clemonsyoung-thugquavo-and-kid-cudi-lyrics,False,random
+3893185,XTCY,Kanye West,2018,8.0,11,42.0,complete,https://genius.com/Kanye-west-xtcy-lyrics,False,random
+4701253,Law of Attraction,Kanye West,2019,,11,19.0,complete,https://genius.com/Kanye-west-law-of-attraction-lyrics,False,random
+4908142,New Body,Kanye West,2019,,5,13.0,complete,https://genius.com/Kanye-west-new-body-lyrics,False,random
+9949846,Follow Me,Kanye West,2020,,7,,complete,https://genius.com/Kanye-west-and-north-west-follow-me-lyrics,False,random
+7016680,Donda,Kanye West,2021,8.0,5,42.0,complete,https://genius.com/Kanye-west-donda-lyrics,False,random
+7016908,Jesus Lord,Kanye West,2021,8.0,31,66.0,complete,https://genius.com/Kanye-west-jesus-lord-lyrics,False,random
+6576850,Off The Grid,Kanye West,2021,8.0,40,292.0,complete,https://genius.com/Kanye-west-off-the-grid-lyrics,False,random
+11958746,ALL THE LOVE,Kanye West,2026,3.0,10,31.0,complete,https://genius.com/Kanye-west-and-andre-troutman-all-the-love-lyrics,True,random
+13356920,I CAN’T WAIT,Kanye West,2026,6.0,6,3.0,complete,https://genius.com/Kanye-west-and-lauryn-hill-i-cant-wait-lyrics,True,random
+13302073,PUNCH DRUNK,Kanye West,2026,3.0,7,9.0,complete,https://genius.com/Kanye-west-punch-drunk-lyrics,True,random
+13302074,THIS A MUST,Kanye West,2026,3.0,15,4.0,complete,https://genius.com/Kanye-west-this-a-must-lyrics,True,random
+6863371,C.R.E.A.M.,Kendrick Lamar,2007,,5,,complete,https://genius.com/Kendrick-lamar-and-jay-rock-cream-lyrics,False,random
+64213,Dreams,Kendrick Lamar,2007,2.0,16,11.0,complete,https://genius.com/Kendrick-lamar-dreams-lyrics,False,random
+483152,I Feel It (Freestyle),Kendrick Lamar,2007,2.0,8,,complete,https://genius.com/Kendrick-lamar-i-feel-it-freestyle-lyrics,False,random
+6189,Faith,Kendrick Lamar,2009,12.0,18,25.0,complete,https://genius.com/Kendrick-lamar-faith-lyrics,False,random
+66282,Last Real Nigga Alive,Kendrick Lamar,2009,4.0,12,6.0,complete,https://genius.com/Kendrick-lamar-last-real-nigga-alive-lyrics,False,random
+6191,Let Me Be Me,Kendrick Lamar,2009,12.0,19,11.0,complete,https://genius.com/Kendrick-lamar-let-me-be-me-lyrics,False,random
+49479,P&P,Kendrick Lamar,2009,12.0,16,22.0,complete,https://genius.com/Kendrick-lamar-p-p-lyrics,False,random
+49625,Growing Apart (To Get Closer),Kendrick Lamar,2010,9.0,17,33.0,complete,https://genius.com/Kendrick-lamar-growing-apart-to-get-closer-lyrics,False,random
+49456,Ignorance is Bliss,Kendrick Lamar,2010,9.0,27,87.0,complete,https://genius.com/Kendrick-lamar-ignorance-is-bliss-lyrics,False,random
+94638,Kendrick Lamar,Kendrick Lamar,2010,,12,16.0,complete,https://genius.com/Kendrick-lamar-kendrick-lamar-lyrics,False,random
+49693,Opposites Attract (Tomorrow W/O Her),Kendrick Lamar,2010,9.0,6,92.0,complete,https://genius.com/Kendrick-lamar-opposites-attract-tomorrow-w-o-her-lyrics,False,random
+51805,The Spiteful Chant,Kendrick Lamar,2011,7.0,16,99.0,complete,https://genius.com/Kendrick-lamar-the-spiteful-chant-lyrics,False,random
+92853,Backseat Freestyle,Kendrick Lamar,2012,10.0,37,588.0,complete,https://genius.com/Kendrick-lamar-backseat-freestyle-lyrics,False,random
+90483,Collect Calls,Kendrick Lamar,2012,10.0,22,92.0,complete,https://genius.com/Kendrick-lamar-collect-calls-lyrics,False,random
+92856,Poetic Justice,Kendrick Lamar,2012,10.0,53,420.0,complete,https://genius.com/Kendrick-lamar-poetic-justice-lyrics,False,random
+74883,War Is My Love,Kendrick Lamar,2012,5.0,8,14.0,complete,https://genius.com/Kendrick-lamar-war-is-my-love-lyrics,False,random
+3335896,God Is Gangsta,Kendrick Lamar,2014,11.0,5,3.0,complete,https://genius.com/Kendrick-lamar-god-is-gangsta-lyrics,False,random
+722285,How Much a Dollar Cost,Kendrick Lamar,2015,3.0,23,317.0,complete,https://genius.com/Kendrick-lamar-how-much-a-dollar-cost-lyrics,False,random
+2433509,untitled 01 | 08.19.2014.,Kendrick Lamar,2016,3.0,35,66.0,complete,https://genius.com/Kendrick-lamar-untitled-01-08192014-lyrics,False,random
+3047145,GOD.,Kendrick Lamar,2017,4.0,26,108.0,complete,https://genius.com/Kendrick-lamar-god-lyrics,False,random
+3047138,PRIDE.,Kendrick Lamar,2017,4.0,25,175.0,complete,https://genius.com/Kendrick-lamar-pride-lyrics,False,random
+3047131,YAH.,Kendrick Lamar,2017,4.0,14,99.0,complete,https://genius.com/Kendrick-lamar-yah-lyrics,False,random
+7995427,Rich (Interlude),Kendrick Lamar,2022,5.0,20,12.0,complete,https://genius.com/Kendrick-lamar-rich-interlude-lyrics,False,random
+7995446,Savior (Interlude),Kendrick Lamar,2022,5.0,30,19.0,complete,https://genius.com/Kendrick-lamar-savior-interlude-lyrics,False,random
+7307300,United in Grief,Kendrick Lamar,2022,5.0,47,66.0,complete,https://genius.com/Kendrick-lamar-united-in-grief-lyrics,False,random
+7651530,We Cry Together,Kendrick Lamar,2022,5.0,22,57.0,complete,https://genius.com/Kendrick-lamar-and-taylour-paige-we-cry-together-lyrics,False,random
+10353079,6:16 in LA,Kendrick Lamar,2024,5.0,38,54.0,complete,https://genius.com/Kendrick-lamar-6-16-in-la-lyrics,False,random
+11146155,peekaboo,Kendrick Lamar,2024,11.0,45,9.0,complete,https://genius.com/Kendrick-lamar-peekaboo-lyrics,False,random
+10612720,squabble up,Kendrick Lamar,2024,11.0,52,15.0,complete,https://genius.com/Kendrick-lamar-squabble-up-lyrics,False,random
+12874541,Ya Dig,Kendrick Lamar,2025,12.0,6,,complete,https://genius.com/Kendrick-lamar-ya-dig-lyrics,True,random
+952,Take It In Blood,Nas,1996,7.0,63,39.0,complete,https://genius.com/Nas-take-it-in-blood-lyrics,False,random
+3478,Big Things,Nas,1999,4.0,5,6.0,complete,https://genius.com/Nas-big-things-lyrics,False,random
+3471,Favor for a Favor,Nas,1999,4.0,21,8.0,complete,https://genius.com/Nas-favor-for-a-favor-lyrics,False,random
+864,Hate Me Now,Nas,1999,4.0,29,43.0,complete,https://genius.com/Nas-hate-me-now-lyrics,False,random
+3472,We Will Survive,Nas,1999,4.0,32,8.0,complete,https://genius.com/Nas-we-will-survive-lyrics,False,random
+3474,You Won’t See Me Tonight,Nas,1999,4.0,5,5.0,complete,https://genius.com/Nas-you-wont-see-me-tonight-lyrics,False,random
+34841,Gangsta Tears,Nas,2001,3.0,10,3.0,complete,https://genius.com/Nas-gangsta-tears-lyrics,False,random
+34883,Stillmatic (The Intro),Nas,2001,12.0,23,13.0,complete,https://genius.com/Nas-stillmatic-the-intro-lyrics,False,random
+34792,Pussy Killz,Nas,2002,12.0,10,3.0,complete,https://genius.com/Nas-pussy-killz-lyrics,False,random
+34788,The Cross,Nas,2002,12.0,20,11.0,complete,https://genius.com/Nas-the-cross-lyrics,False,random
+34816,U Gotta Love It,Nas,2002,9.0,8,6.0,complete,https://genius.com/Nas-u-gotta-love-it-lyrics,False,random
+34787,Warrior Song,Nas,2002,12.0,11,10.0,complete,https://genius.com/Nas-warrior-song-lyrics,False,random
+1860,"A Message to the Feds, Sincerely, We the People",Nas,2004,11.0,13,6.0,complete,https://genius.com/Nas-a-message-to-the-feds-sincerely-we-the-people-lyrics,False,random
+3462,Star Wars,Nas,2004,3.0,40,7.0,complete,https://genius.com/Nas-star-wars-lyrics,False,random
+3686,Suicide Bounce,Nas,2004,11.0,8,4.0,complete,https://genius.com/Nas-suicide-bounce-lyrics,False,random
+1667,Black Republican,Nas,2006,12.0,30,19.0,complete,https://genius.com/Nas-black-republican-lyrics,False,random
+2732,Carry On Tradition,Nas,2006,12.0,15,3.0,complete,https://genius.com/Nas-carry-on-tradition-lyrics,False,random
+72383,Foul Breeze,Nas,2008,11.0,41,6.0,complete,https://genius.com/Nas-foul-breeze-lyrics,False,random
+34888,Make the World Go Round,Nas,2008,7.0,19,5.0,complete,https://genius.com/Nas-make-the-world-go-round-lyrics,False,random
+5674,Testify,Nas,2008,7.0,8,7.0,complete,https://genius.com/Nas-testify-lyrics,False,random
+34869,War Is Necessary,Nas,2008,4.0,20,3.0,complete,https://genius.com/Nas-war-is-necessary-lyrics,False,random
+78865,Summer on Smash,Nas,2012,7.0,9,7.0,complete,https://genius.com/Nas-summer-on-smash-lyrics,False,random
+7070236,Composure,Nas,2021,8.0,14,4.0,complete,https://genius.com/Nas-composure-lyrics,False,random
+7070234,Count Me In,Nas,2021,8.0,19,3.0,complete,https://genius.com/Nas-count-me-in-lyrics,False,random
+7070215,Moments,Nas,2021,8.0,25,7.0,complete,https://genius.com/Nas-moments-lyrics,False,random
+9520268,No Tears,Nas,2023,9.0,18,1.0,complete,https://genius.com/Nas-no-tears-lyrics,False,random
+12806874,It’s Time,Nas,2025,12.0,14,1.0,complete,https://genius.com/Nas-dj-premier-and-steve-miller-band-its-time-lyrics,True,random
+12806886,Junkie,Nas,2025,12.0,18,2.0,complete,https://genius.com/Nas-and-dj-premier-junkie-lyrics,True,random
+12806876,My Story Your Story,Nas,2025,12.0,5,2.0,complete,https://genius.com/Nas-dj-premier-and-az-my-story-your-story-lyrics,True,random
+12806870,Pause Tapes,Nas,2025,12.0,8,1.0,complete,https://genius.com/Nas-and-dj-premier-pause-tapes-lyrics,True,random
+5102,COOK IT DOWN (Freestyle),Pusha T,2011,3.0,5,3.0,complete,https://genius.com/Pusha-t-cook-it-down-freestyle-lyrics,False,random
+56355,Don’t Fuck Wit Me,Pusha T,2011,9.0,35,15.0,complete,https://genius.com/Pusha-t-dont-fuck-wit-me-lyrics,False,random
+4390,My God,Pusha T,2011,5.0,8,7.0,complete,https://genius.com/Pusha-t-my-god-lyrics,False,random
+58293,Peso Freestyle,Pusha T,2011,11.0,10,2.0,complete,https://genius.com/Pusha-t-peso-freestyle-lyrics,False,random
+61867,Sweet Freestyle,Pusha T,2011,12.0,16,2.0,complete,https://genius.com/Pusha-t-sweet-freestyle-lyrics,False,random
+63072,Tony Montana Freestyle,Pusha T,2011,11.0,15,1.0,complete,https://genius.com/Pusha-t-tony-montana-freestyle-lyrics,False,random
+52057,Trouble on My Mind,Pusha T,2011,7.0,22,62.0,complete,https://genius.com/Pusha-t-trouble-on-my-mind-lyrics,False,random
+218132,Hold On,Pusha T,2013,10.0,32,45.0,complete,https://genius.com/Pusha-t-hold-on-lyrics,False,random
+112956,I Am Forgiven,Pusha T,2013,1.0,10,6.0,complete,https://genius.com/Pusha-t-i-am-forgiven-lyrics,False,random
+222426,Let Me Love You,Pusha T,2013,10.0,16,19.0,complete,https://genius.com/Pusha-t-let-me-love-you-lyrics,False,random
+217277,Nosetalgia,Pusha T,2013,10.0,51,177.0,complete,https://genius.com/Pusha-t-nosetalgia-lyrics,False,random
+139286,Numbers on the Boards,Pusha T,2013,5.0,43,97.0,complete,https://genius.com/Pusha-t-numbers-on-the-boards-lyrics,False,random
+112081,Only You Can Tell It,Pusha T,2013,1.0,18,13.0,complete,https://genius.com/Pusha-t-only-you-can-tell-it-lyrics,False,random
+112950,Road Runner,Pusha T,2013,1.0,8,3.0,complete,https://genius.com/Pusha-t-road-runner-lyrics,False,random
+218140,S.N.I.T.C.H.,Pusha T,2013,10.0,35,20.0,complete,https://genius.com/Pusha-t-snitch-lyrics,False,random
+170604,Who I Am,Pusha T,2013,10.0,25,22.0,complete,https://genius.com/Pusha-t-who-i-am-lyrics,False,random
+480357,No Flex Zone,Pusha T,2014,7.0,15,43.0,complete,https://genius.com/Pusha-t-no-flex-zone-lyrics,False,random
+603759,Rap Monument,Pusha T,2014,12.0,7,4.0,complete,https://genius.com/Pusha-t-rap-monument-lyrics,False,random
+2389352,M.P.A.,Pusha T,2015,12.0,32,42.0,complete,https://genius.com/Pusha-t-mpa-lyrics,False,random
+2364013,Sunshine,Pusha T,2015,12.0,25,27.0,complete,https://genius.com/Pusha-t-sunshine-lyrics,False,random
+2860368,Circles,Pusha T,2016,10.0,9,19.0,complete,https://genius.com/Pusha-t-circles-lyrics,False,random
+2483335,Drug Dealers Anonymous,Pusha T,2016,5.0,42,105.0,complete,https://genius.com/Pusha-t-drug-dealers-anonymous-lyrics,False,random
+2827904,Paid,Pusha T,2016,7.0,11,7.0,complete,https://genius.com/Pusha-t-and-jeremih-paid-lyrics,False,random
+3721013,Come Back Baby,Pusha T,2018,5.0,22,38.0,complete,https://genius.com/Pusha-t-come-back-baby-lyrics,False,random
+3721016,Santeria,Pusha T,2018,5.0,21,35.0,complete,https://genius.com/Pusha-t-santeria-lyrics,False,random
+3738940,What Would Meek Do?,Pusha T,2018,5.0,27,47.0,complete,https://genius.com/Pusha-t-what-would-meek-do-lyrics,False,random
+7894147,Brambleton,Pusha T,2022,4.0,17,12.0,complete,https://genius.com/Pusha-t-brambleton-lyrics,False,random
+7595935,Diet Coke,Pusha T,2022,2.0,19,45.0,complete,https://genius.com/Pusha-t-diet-coke-lyrics,False,random
+7627286,Dreamin Of The Past,Pusha T,2022,4.0,31,11.0,complete,https://genius.com/Pusha-t-dreamin-of-the-past-lyrics,False,random
+7727456,Neck & Wrist,Pusha T,2022,4.0,28,25.0,complete,https://genius.com/Pusha-t-neck-and-wrist-lyrics,False,random
+4681,Inglorious,"Tyler, The Creator",2009,12.0,46,41.0,complete,https://genius.com/Tyler-the-creator-inglorious-lyrics,False,random
+4602,Sarah,"Tyler, The Creator",2009,12.0,60,39.0,complete,https://genius.com/Tyler-the-creator-sarah-lyrics,False,random
+49908,Sippin’ On Some Syrup Freestyle,"Tyler, The Creator",2009,3.0,8,3.0,complete,https://genius.com/Tyler-the-creator-sippin-on-some-syrup-freestyle-lyrics,False,random
+1518,VCR / Wheels,"Tyler, The Creator",2009,12.0,37,38.0,complete,https://genius.com/Tyler-the-creator-vcr-wheels-lyrics,False,random
+49613,Nightmare,"Tyler, The Creator",2011,5.0,64,32.0,complete,https://genius.com/Tyler-the-creator-nightmare-lyrics,False,random
+273109,Acapella Freestyle on Sway In The Morning,"Tyler, The Creator",2013,3.0,6,5.0,complete,https://genius.com/Tyler-the-creator-acapella-freestyle-on-sway-in-the-morning-lyrics,False,random
+133420,Lone,"Tyler, The Creator",2013,4.0,51,33.0,complete,https://genius.com/Tyler-the-creator-lone-lyrics,False,random
+133405,WOLF,"Tyler, The Creator",2013,4.0,6,42.0,complete,https://genius.com/Tyler-the-creator-wolf-lyrics,False,random
+748249,BLOW MY LOAD,"Tyler, The Creator",2015,4.0,25,58.0,complete,https://genius.com/Tyler-the-creator-blow-my-load-lyrics,False,random
+745210,FUCKING YOUNG / PERFECT,"Tyler, The Creator",2015,4.0,42,244.0,complete,https://genius.com/Tyler-the-creator-fucking-young-perfect-lyrics,False,random
+748244,RUN,"Tyler, The Creator",2015,4.0,12,21.0,complete,https://genius.com/Tyler-the-creator-run-lyrics,False,random
+2433194,WHAT THE FUCK RIGHT NOW,"Tyler, The Creator",2016,3.0,61,82.0,complete,https://genius.com/Tyler-the-creator-what-the-fuck-right-now-lyrics,False,random
+3138346,911 / Mr. Lonely,"Tyler, The Creator",2017,6.0,31,131.0,complete,https://genius.com/Tyler-the-creator-911-mr-lonely-lyrics,False,random
+3146669,I Ain’t Got Time!,"Tyler, The Creator",2017,7.0,31,55.0,complete,https://genius.com/Tyler-the-creator-i-aint-got-time-lyrics,False,random
+3208371,ZIPLOC,"Tyler, The Creator",2017,8.0,18,26.0,complete,https://genius.com/Tyler-the-creator-ziploc-lyrics,False,random
+4092734,Lights On,"Tyler, The Creator",2018,11.0,11,7.0,complete,https://genius.com/Tyler-the-creator-lights-on-lyrics,False,random
+3864376,QUARTZ,"Tyler, The Creator",2018,7.0,6,3.0,complete,https://genius.com/Tyler-the-creator-quartz-lyrics,False,random
+4544031,I THINK,"Tyler, The Creator",2019,5.0,16,85.0,complete,https://genius.com/Tyler-the-creator-i-think-lyrics,False,random
+6928034,SIR BAUDELAIRE,"Tyler, The Creator",2021,6.0,31,19.0,complete,https://genius.com/Tyler-the-creator-sir-baudelaire-lyrics,False,random
+8959142,DOGTOOTH,"Tyler, The Creator",2023,3.0,26,21.0,complete,https://genius.com/Tyler-the-creator-dogtooth-lyrics,False,random
+8970650,STUNTMAN,"Tyler, The Creator",2023,3.0,25,5.0,complete,https://genius.com/Tyler-the-creator-stuntman-lyrics,False,random
+8970649,WHAT A DAY,"Tyler, The Creator",2023,3.0,46,5.0,complete,https://genius.com/Tyler-the-creator-what-a-day-lyrics,False,random
+11044923,Balloon,"Tyler, The Creator",2024,10.0,28,10.0,complete,https://genius.com/Tyler-the-creator-balloon-lyrics,False,random
+11044789,I Killed You,"Tyler, The Creator",2024,10.0,52,11.0,complete,https://genius.com/Tyler-the-creator-i-killed-you-lyrics,False,random
+11022366,Rah Tah Tah,"Tyler, The Creator",2024,10.0,49,20.0,complete,https://genius.com/Tyler-the-creator-rah-tah-tah-lyrics,False,random
+11039535,Thought I Was Dead,"Tyler, The Creator",2024,10.0,68,31.0,complete,https://genius.com/Tyler-the-creator-thought-i-was-dead-lyrics,False,random
+12171271,Don’t You Worry Baby,"Tyler, The Creator",2025,7.0,8,11.0,complete,https://genius.com/Tyler-the-creator-dont-you-worry-baby-lyrics,True,random
+12171286,I’ll Take Care of You,"Tyler, The Creator",2025,7.0,8,14.0,complete,https://genius.com/Tyler-the-creator-ill-take-care-of-you-lyrics,True,random
+12171267,Mommanem,"Tyler, The Creator",2025,7.0,9,4.0,complete,https://genius.com/Tyler-the-creator-mommanem-lyrics,True,random
+12174090,Track 10,"Tyler, The Creator",2025,7.0,12,3.0,complete,https://genius.com/Tyler-the-creator-track-10-lyrics,True,random
+2084,Cost Me a Lot,J. Cole,2010,11.0,25,8.0,complete,https://genius.com/J-cole-cost-me-a-lot-lyrics,False,hand-picked
+1287,Villematic,J. Cole,2010,9.0,18,15.0,complete,https://genius.com/J-cole-villematic-lyrics,False,hand-picked
+599407,A Tale of 2 Citiez,J. Cole,2014,12.0,30,375.0,complete,https://genius.com/J-cole-a-tale-of-2-citiez-lyrics,False,hand-picked
+599415,January 28th,J. Cole,2014,12.0,27,263.0,complete,https://genius.com/J-cole-january-28th-lyrics,False,hand-picked
+599454,Note to Self,J. Cole,2014,12.0,118,144.0,complete,https://genius.com/J-cole-note-to-self-lyrics,False,hand-picked
+2448,Addiction,Kanye West,2005,8.0,15,50.0,complete,https://genius.com/Kanye-west-addiction-lyrics,False,hand-picked
+249,Big Brother,Kanye West,2007,9.0,45,66.0,complete,https://genius.com/Kanye-west-big-brother-lyrics,False,hand-picked
+1660,Dark Fantasy,Kanye West,2010,11.0,23,202.0,complete,https://genius.com/Kanye-west-dark-fantasy-lyrics,False,hand-picked
+1791,Gorgeous,Kanye West,2010,11.0,37,251.0,complete,https://genius.com/Kanye-west-gorgeous-lyrics,False,hand-picked
+510,POWER,Kanye West,2010,5.0,28,297.0,complete,https://genius.com/Kanye-west-power-lyrics,False,hand-picked
+1295,Runaway,Kanye West,2010,10.0,25,537.0,complete,https://genius.com/Kanye-west-runaway-lyrics,False,hand-picked
+49129,HiiiPoWeR,Kendrick Lamar,2011,4.0,53,327.0,complete,https://genius.com/Kendrick-lamar-hiiipower-lyrics,False,hand-picked
+51798,Rigamortis,Kendrick Lamar,2011,7.0,34,285.0,complete,https://genius.com/Kendrick-lamar-rigamortis-lyrics,False,hand-picked
+90471,Compton,Kendrick Lamar,2012,10.0,28,99.0,complete,https://genius.com/Kendrick-lamar-compton-lyrics,False,hand-picked
+90479,"Sing About Me, I’m Dying of Thirst",Kendrick Lamar,2012,10.0,79,266.0,complete,https://genius.com/Kendrick-lamar-sing-about-me-im-dying-of-thirst-lyrics,False,hand-picked
+79008,The Art of Peer Pressure,Kendrick Lamar,2012,10.0,42,214.0,complete,https://genius.com/Kendrick-lamar-the-art-of-peer-pressure-lyrics,False,hand-picked
+90478,m.A.A.d city,Kendrick Lamar,2012,10.0,83,2242.0,complete,https://genius.com/Kendrick-lamar-maad-city-lyrics,False,hand-picked
+722270,Institutionalized,Kendrick Lamar,2015,3.0,30,226.0,complete,https://genius.com/Kendrick-lamar-institutionalized-lyrics,False,hand-picked
+721659,King Kunta,Kendrick Lamar,2015,3.0,26,1969.0,complete,https://genius.com/Kendrick-lamar-king-kunta-lyrics,False,hand-picked
+721854,Mortal Man,Kendrick Lamar,2015,3.0,52,611.0,complete,https://genius.com/Kendrick-lamar-mortal-man-lyrics,False,hand-picked
+722271,These Walls,Kendrick Lamar,2015,10.0,38,291.0,complete,https://genius.com/Kendrick-lamar-these-walls-lyrics,False,hand-picked
+722263,Wesley’s Theory,Kendrick Lamar,2015,3.0,27,492.0,complete,https://genius.com/Kendrick-lamar-wesleys-theory-lyrics,False,hand-picked
