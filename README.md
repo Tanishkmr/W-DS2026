@@ -5,7 +5,7 @@
 **Evaluating LLMs and a web-search agent on rap lyric explanations**
 
 ![Politecnico di Milano](https://img.shields.io/badge/Politecnico_di_Milano-Web_%26_Data_Science_2026-005A9C)
-![Topic 17](https://img.shields.io/badge/Topic_17-Musical_storytelling_%26_community_opinions-6B4FBB)
+![Topic](https://img.shields.io/badge/Topic_-Musical_storytelling_%26_community_opinions-6B4FBB)
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C)
