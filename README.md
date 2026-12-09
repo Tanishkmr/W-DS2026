@@ -107,7 +107,15 @@ python src/data/collect_annotations.py   # download the annotations of those son
 python src/data/clean_annotations.py     # clean them -> data/raw/annotations_clean.csv
 ```
 
----
+## The app
+
+**Bar for Bar** is a Streamlit app with three pages:
+
+- **Listen along**: the song plays, the lyrics follow it, and each explained line shows the agent's explanation with its sources. *Ask the agent live* runs the agent on any line in real time.
+- **Part 1: results**: every chart of the evaluation, in order, each with a short explanation.
+- **Part 2: the agent**: the agent compared with Gemini alone.
+
+All charts are interactive, made with Plotly.
 
 <div align="center">
 
