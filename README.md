@@ -15,7 +15,7 @@
 
 </div>
 
-We compare how three LLMs (Gemini, Qwen, gpt-oss) explain rap lyrics against the community annotations on [Genius](https://genius.com), then build a LangGraph agent that searches the web for context before explaining a line. The project ends with a listen-along page that shows each line's explanation while the song plays.
+We compare how three LLMs (Gemini, Qwen, gpt-oss) explain rap lyrics against the community annotations on [Genius](https://genius.com), then build a LangGraph agent that searches the web for context before explaining a line. The project ends with **Bar for Bar**, a listen-along app that shows each line's explanation while the song plays.
 
 The full method and results are in the project report.
 
@@ -45,45 +45,24 @@ The full method and results are in the project report.
        explanation
 ```
 
-Gemini decides what to search for and when it knows enough; the code enforces the rules.
-
 ## Project structure
 
 ```
 W-DS2026/
-├── README.md                       
-├── requirements.txt                
-├── .env                            
 ├── src/
-│   ├── data/                        
-│   │   ├── clean_songs.py          
-│   │   ├── clean_annotations.py     
-│   │   └── make_eval_set.py         
-│   ├── models/                      
-│   │   ├── generate_gemini.py      
-│   │   ├── generate_qwen.py         
-│   │   └── generate_gptoss.py      
-│   ├── evaluation/                  
-│   │   ├── lexical_scores.py      
-│   │   ├── tfidf_scores.py         
-│   │   ├── semantic_scores.py       
-│   │   ├── judge.py                 
-│   │   ├── judge_check_*.py      
-│   │   └── compare_models.py        
-│   ├── agent/                      
-│   │   ├── agent.py                 
-│   │   ├── run_agent.py             
-│   │   └── dev_test.py             
-│   ├── analysis/                    
-│   └── visualization/               
-├── notebooks/                       
-├── figures/                         
-└── data/
-    ├── raw/                         
-    └── processed/                  
+│   ├── data/            download, clean and sample songs and annotations
+│   ├── models/          the three models explain the lyrics
+│   ├── evaluation/      metrics and LLM judge
+│   ├── analysis/        statistical tests
+│   ├── agent/           Part 2: the web-search agent
+│   ├── visualization/   charts
+│   └── app/             Bar for Bar
+├── notebooks/           data exploration
+├── figures/             all charts
+└── data/                raw, processed and app data
 ```
 
-## Installation and execution
+## Installation
 
 ```bash
 git clone https://github.com/Tanishkmr/W-DS2026.git
@@ -103,11 +82,30 @@ NVIDIA_API_KEY=...
 TAVILY_API_KEY=...
 ```
 
-Then run the scripts in order: `src/data/` → `src/models/` → `src/evaluation/` → `src/agent/run_agent.py`.
+## Running
 
-## Notes
+From the project folder, run the scripts in order: `src/data/` → `src/models/` → `src/evaluation/` → `src/analysis/` → `src/agent/run_agent.py` → `src/visualization/`.
 
-Lyrics and annotations are copyrighted, so they're not included here; the scripts download them with your own Genius token. This project was developed with the help of an AI assistant (Claude), as documented in the AI-use journal.
+To run the app:
+
+```bash
+python src/app/prepare_songs.py --list   # save the lyrics, print the line numbers
+python src/app/prepare_songs.py          # explain the lines chosen in LINES
+streamlit run src/app/app.py             # open the app
+```
+
+## Download the data
+
+Lyrics and annotations are copyrighted, so they're not included here; the scripts download them with your own Genius token.
+From the project folder, run these in order. They download the songs and their Genius annotations and produce the cleaned file `data/raw/annotations_clean.csv`.
+
+```bash
+python src/data/collect_songs.py         # all songs of the 7 artists from the Genius API
+python src/data/clean_songs.py           # remove copies, non-songs and duplicates
+python src/data/select_songs.py          # draw the 232 study songs (fixed seed)
+python src/data/collect_annotations.py   # download the annotations of those songs
+python src/data/clean_annotations.py     # clean them -> data/raw/annotations_clean.csv
+```
 
 ---
 
