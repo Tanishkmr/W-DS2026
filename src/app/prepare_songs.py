@@ -1,18 +1,3 @@
-"""
-Prepare the explanations shown in the app, before the demo.
-
-Run from the project root:
-  1) python app/prepare_songs.py --list
-       downloads and saves the timed lyrics of both songs, prints each line with its number
-  2) write the numbers of the lines you want explained in LINES below
-  3) python app/prepare_songs.py
-       runs the agent (and the lyric-only Gemini answer) on those lines,
-       saves data/app/<song>.json. If it stops, run it again: done lines are skipped.
-
-The lyrics are saved too (data/app/<song>_lyrics.json), so the line numbers
-never change and the app does not need LRCLIB during the demo.
-"""
-
 import json
 import os
 import sys
@@ -25,8 +10,6 @@ from songs import SONGS
 APP_DATA = os.path.join("data", "app")
 PAUSE = 7   # seconds between lines, to stay under the free Gemini limit
 
-# line numbers to explain (from --list). About 10-15 per song is enough for a demo:
-# each line uses 3-4 Tavily searches and 4-5 Gemini calls.
 LINES = {
     "PRIDE.": [1, 5, 12, 20, 33],
     "Gorgeous": [4, 9, 15, 22, 30],
