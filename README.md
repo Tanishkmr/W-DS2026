@@ -115,7 +115,7 @@ python src/data/clean_annotations.py     # clean them -> data/raw/annotations_cl
 - **Part 1: results**: every chart of the evaluation, in order, each with a short explanation.
 - **Part 2: the agent**: the agent compared with Gemini alone.
 
-All charts are interactive, made with Plotly.
+The optional visualization website is built into the app, so there's nothing extra to install. Start the app with `streamlit run src/app/app.py` and pick **Part 1: results** or **Part 2: the agent** from the page selector at the top. All charts are interactive and made with Plotly.
 
 <div align="center">
 
