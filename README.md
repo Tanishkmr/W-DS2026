@@ -17,7 +17,7 @@
 
 We compare how three LLMs (Gemini, Qwen, gpt-oss) explain rap lyrics against the community annotations on [Genius](https://genius.com), then build a LangGraph agent that searches the web for context before explaining a line. The project ends with **Bar for Bar**, a listen-along app that shows each line's explanation while the song plays.
 
-The full method and results are in the project report.
+The full method and results are in the [technical report](reports/team6_technical_report.pdf).
 
 ## How the agent works
 
